@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #2b061e 0%, #090105 100%);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        /* Beech ka main message */
+        .center-box {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px 50px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 105, 180, 0.3);
+            box-shadow: 0 0 30px rgba(255, 20, 147, 0.4);
+            animation: pulse 2s infinite alternate;
+        }
+
+        .center-box h1 {
+            color: #ff4d88;
+            font-size: 3.5rem;
+            text-shadow: 0 0 15px #ff1a66, 0 0 30px #ff1a66;
+            margin-bottom: 10px;
+        }
+
+        .center-box p {
+            color: #ffb3cc;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        /* Baarish ke drops ka style */
+        .rain-drop {
+            position: fixed;
+            top: -50px;
+            color: #ff6699;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 1;
+            text-shadow: 0 0 8px rgba(255, 77, 136, 0.8);
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Mobile screen ke liye adjustments */
+        @media (max-width: 600px) {
+            .center-box {
+                padding: 20px 30px;
+                margin: 0 20px;
+            }
+            .center-box h1 {
+                font-size: 2.3rem;
+            }
+            .center-box p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="center-box">
+        <h1>I Love You ❤️</h1>
+        <p>Forever & Always</p>
+    </div>
+
+    <script>
+        const messages = [
+            "I Love You ❤️",
+            "I Love You 💖",
+            "Love You 😘",
+            "❤️",
+            "💕",
+            "I Love You So Much 🌹"
+        ];
+
+        const colors = ["#ff4d88", "#ff1a66", "#ff80aa", "#ff99bb", "#ffffff"];
+
+        function createRain() {
+            const drop = document.createElement("div");
+            drop.classList.add("rain-drop");
+
+            // Random text aur color chunna
+            drop.innerText = messages[Math.floor(Math.random() * messages.length)];
+            drop.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+            // Random position aur size
+            drop.style.left = Math.random() * 100 + "vw";
+            drop.style.fontSize = (Math.random() * 14 + 14) + "px";
+
+            // Girne ki speed (3 se 6 seconds ke beech)
+            const duration = Math.random() * 3 + 3;
+            drop.style.animationDuration = duration + "s";
+
+            document.body.appendChild(drop);
+
+            // Screen ke neeche jaane ke baad element hatana taaki page slow na ho
+            setTimeout(() => {
+                drop.remove();
+            }, duration * 1000);
+        }
+
+        // Har 120 milliseconds mein ek naya "I Love You" girega
+        setInterval(createRain, 120);
+
+        // Screen par kahin bhi click/touch karne par extra pyaar ki baarish
+        document.addEventListener("click", (e) => {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(createRain, i * 50);
+            }
+        });
+    </script>
+
+</body>
+</html>
